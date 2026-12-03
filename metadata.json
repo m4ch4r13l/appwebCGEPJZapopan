@@ -1,0 +1,6 @@
+{
+  "name": "Centro Guía EPJ - Zapopan",
+  "description": "PWA de gestión operativa, financiera, de encuentros, asistencias y archivos en Google Drive para el Centro Guía EPJ - Zapopan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

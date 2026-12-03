@@ -1,0 +1,37 @@
+# ============================================================================
+# Centro Guía EPJ - Zapopan | Configuración de Cloudflare Worker (wrangler.toml)
+# Renombra este archivo a wrangler.toml y completa los IDs reales.
+# NUNCA coloques claves privadas ni secretos en este archivo.
+# ============================================================================
+
+name = "epj-zapopan-api"
+main = "src/index.js"
+compatibility_date = "2026-01-15"
+
+# ----------------------------------------------------------------------------
+# Base de Datos Cloudflare D1 (SQLite Serverless)
+# Crea la base con: npx wrangler d1 create epj-zapopan-db
+# ----------------------------------------------------------------------------
+[[d1_databases]]
+binding = "DB"                        # Accesible en el Worker como env.DB
+database_name = "epj-zapopan-db"
+database_id = "REEMPLAZAR_CON_TU_DATABASE_ID"
+
+# ----------------------------------------------------------------------------
+# Variables de Entorno NO Sensibles (seguras para versionar en Git)
+# ----------------------------------------------------------------------------
+[vars]
+ENVIRONMENT = "production"
+APP_ORIGIN = "https://epj-zapopan.pages.dev"        # Dominio de Cloudflare Pages para CORS
+DRIVE_ROOT_FOLDER_ID = "REEMPLAZAR_CON_FOLDER_ID"   # ID de la carpeta maestra compartida en Drive
+JWT_EXPIRES_HOURS = "12"                            # Duración de sesión JWT
+
+# ----------------------------------------------------------------------------
+# Secretos Obligatorios (NO van aquí — cargarlos con `wrangler secret put`):
+#   1. GOOGLE_SERVICE_ACCOUNT_EMAIL  -> correo client_email del JSON de GCP
+#   2. GOOGLE_PRIVATE_KEY            -> campo private_key PEM PKCS#8 completo
+#   3. JWT_SECRET                    -> cadena aleatoria >= 32 bytes (openssl rand -hex 32)
+#
+# Para desarrollo local (`wrangler dev`), colócalos en worker/.dev.vars
+# (asegúrate de incluir `.dev.vars` en tu .gitignore).
+# ----------------------------------------------------------------------------
